@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yashi Gill | Data Analyst Portfolio</title>
+
+    <meta name="description"
+        content="Yashi Gill — Data Analyst skilled in Python, SQL, Power BI, Excel, Machine Learning, AI, Generative AI, AWS, Azure and Databricks.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #020204;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        :root {
+            --purple: #6c35ff;
+            --purple-light: #9b72ff;
+            --blue: #123d86;
+            --white: #ffffff;
+            --gray: #9d9da7;
+            --dark: #020204;
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+
+        /* =====================================================
+           BACKGROUND
+        ===================================================== */
+
+        .binary-background {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            overflow: hidden;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(29, 67, 135, 0.18),
+                    transparent 35%
+                ),
+                #020204;
+        }
+
+        .binary {
+            position: absolute;
+            top: -30%;
+            left: 50%;
+
+            width: 1500px;
+            height: 1500px;
+
+            transform: translateX(-50%);
+
+            opacity: 0.55;
+
+            background:
+                repeating-radial-gradient(
+                    ellipse at center,
+                    transparent 0px,
+                    transparent 14px,
+                    rgba(9, 46, 104, 0.55) 15px,
+                    transparent 17px
+                );
+        }
+
+        .binary::before {
+            content:
+                "0101010101010101010101010101010101010101010101010101010101010101";
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            color: #07306f;
+
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.5;
+
+            word-spacing: 15px;
+            letter-spacing: 4px;
+
+            opacity: 0.55;
+
+            transform: rotate(-4deg);
+        }
+
+        .background-overlay {
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    transparent 15%,
+                    rgba(0, 0, 0, 0.25) 45%,
+                    rgba(0, 0, 0, 0.88) 100%
+                );
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            padding: 45px 6%;
+
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 24px;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            letter-spacing: 0.5px;
+
+            transition: 0.3s ease;
+        }
+
+        .logo:hover {
+            background: white;
+            color: black;
+        }
+
+        .menu-button {
+            width: 45px;
+            height: 40px;
+
+            border: none;
+            background: transparent;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            gap: 7px;
+
+            cursor: pointer;
+        }
+
+        .menu-button span {
+            display: block;
+
+            width: 32px;
+            height: 1.5px;
+
+            background: white;
+
+            transition: 0.3s ease;
+        }
+
+        .menu-button span:nth-child(2) {
+            width: 24px;
+        }
+
+        .menu-button:hover span:nth-child(2) {
+            width: 32px;
+        }
+
+
+        /* =====================================================
+           FULLSCREEN MENU
+        ===================================================== */
+
+        .menu {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(2, 2, 4, 0.98);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.4s ease;
+
+            z-index: 99;
+        }
+
+        .menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .menu li {
+            margin: 22px 0;
+        }
+
+        .menu a {
+            font-size: clamp(35px, 6vw, 70px);
+            font-weight: 700;
+
+            transition: 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: var(--purple-light);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            padding: 120px 6% 80px;
+
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 55%;
+
+            position: relative;
+            z-index: 5;
+        }
+
+        .small-label {
+            font-size: 13px;
+
+            letter-spacing: 6px;
+
+            font-weight: 500;
+
+            color: #d0d0d5;
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(70px, 10vw, 145px);
+
+            line-height: 0.83;
+
+            font-weight: 900;
+
+            letter-spacing: -7px;
+
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            display: block;
+        }
+
+        .hero h1 .outline {
+            color: transparent;
+
+            -webkit-text-stroke: 2px white;
+        }
+
+        .hero-description {
+            margin-top: 45px;
+
+            max-width: 480px;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            color: #b5b5bd;
+        }
+
+        .hero-description strong {
+            color: white;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 40px;
+
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-block;
+
+            padding: 14px 24px;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .hero-btn.primary {
+            background: white;
+            color: black;
+        }
+
+        .hero-btn.primary:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .hero-btn.secondary {
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .hero-btn.secondary:hover {
+            border-color: var(--purple);
+            color: var(--purple-light);
+        }
+
+
+        /* =====================================================
+           HERO ANALYTICS GRAPHIC
+        ===================================================== */
+
+        .hero-graphic {
+            position: absolute;
+
+            right: 2%;
+            top: 17%;
+
+            width: 48vw;
+            max-width: 650px;
+
+            aspect-ratio: 1;
+
+            z-index: 3;
+
+            transition: transform 0.2s ease;
+        }
+
+        .magnifier {
+            position: absolute;
+
+            width: 52%;
+            height: 52%;
+
+            top: 8%;
+            left: 15%;
+
+            border: 18px solid rgba(255, 255, 255, 0.85);
+
+            border-radius: 50%;
+
+            transform: rotate(-10deg);
+
+            box-shadow:
+                0 0 35px rgba(255, 255, 255, 0.05);
+        }
+
+        .magnifier::after {
+            content: "";
+
+            position: absolute;
+
+            width: 27%;
+            height: 30%;
+
+            right: -16%;
+            bottom: -21%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4c19e7,
+                    #865dff
+                );
+
+            transform: rotate(-2deg);
+
+            clip-path: polygon(
+                15% 0,
+                100% 0,
+                78% 100%,
+                0 75%
+            );
+        }
+
+        .graph-line {
+            position: absolute;
+
+            width: 85%;
+            height: 60%;
+
+            top: 20%;
+            left: 0;
+
+            overflow: visible;
+        }
+
+        .graph-line polyline {
+            fill: none;
+
+            stroke: var(--purple);
+
+            stroke-width: 8;
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            filter:
+                drop-shadow(
+                    0 0 8px rgba(108, 53, 255, 0.5)
+                );
+        }
+
+        .graph-line .secondary {
+            stroke: #777781;
+
+            stroke-width: 6;
+
+            opacity: 0.8;
+        }
+
+
+        /* =====================================================
+           SCROLL
+        ===================================================== */
+
+        .scroll {
+            position: absolute;
+
+            bottom: 35px;
+            left: 6%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #888892;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 40px;
+            height: 1px;
+
+            background: #777;
+        }
+
+
+        /* =====================================================
+           GENERAL SECTIONS
+        ===================================================== */
+
+        section {
+            position: relative;
+        }
+
+        .section {
+            padding: 140px 7%;
+        }
+
+        .section-label {
+            color: var(--purple-light);
+
+            font-size: 12px;
+
+            letter-spacing: 5px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: clamp(45px, 6vw, 90px);
+
+            line-height: 0.95;
+
+            letter-spacing: -3px;
+
+            font-weight: 800;
+
+            margin-bottom: 65px;
+        }
+
+        .section-title span {
+            color: var(--purple-light);
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+
+        .about {
+            background:
+                linear-gradient(
+                    180deg,
+                    #020204,
+                    #07070c
+                );
+        }
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 100px;
+
+            align-items: center;
+        }
+
+        .about-text {
+            color: #a7a7b0;
+
+            font-size: 17px;
+
+            line-height: 1.9;
+        }
+
+        .about-text strong {
+            color: white;
+        }
+
+        .about-card {
+            border: 1px solid var(--border);
+
+            padding: 50px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.04),
+                    rgba(255, 255, 255, 0)
+                );
+
+            position: relative;
+        }
+
+        .about-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: -1px;
+            left: -1px;
+
+            width: 80px;
+            height: 2px;
+
+            background: var(--purple);
+        }
+
+        .about-card h3 {
+            font-size: 25px;
+
+            margin-bottom: 30px;
+        }
+
+        .about-card p {
+            color: #8f8f99;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           SKILLS
+        ===================================================== */
+
+        .skills {
+            background: #050508;
+        }
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+        .skill {
+            min-height: 170px;
+
+            border: 1px solid var(--border);
+
+            padding: 30px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            transition: 0.35s ease;
+        }
+
+        .skill:hover {
+            transform: translateY(-8px);
+
+            border-color:
+                rgba(108, 53, 255, 0.7);
+
+            background:
+                rgba(108, 53, 255, 0.06);
+        }
+
+        .skill-number {
+            font-size: 12px;
+
+            color: #55555e;
+        }
+
+        .skill h3 {
+            font-size: 21px;
+        }
+
+        .skill p {
+            color: #73737d;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           EXPERIENCE
+        ===================================================== */
+
+        .experience {
+            background:
+                linear-gradient(
+                    180deg,
+                    #050508,
+                    #020204
+                );
+        }
+
+        .experience-list {
+            width: 100%;
+
+            border-top:
+                1px solid var(--border);
+        }
+
+        .experience-item {
+            display: grid;
+
+            grid-template-columns: 180px 1fr;
+
+            gap: 70px;
+
+            padding: 48px 0;
+
+            border-bottom:
+                1px solid var(--border);
+
+            transition: 0.35s ease;
+        }
+
+        .experience-item:hover {
+            padding-left: 12px;
+        }
+
+        .experience-meta {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+
+            color: #777780;
+
+            font-size: 13px;
+        }
+
+        .experience-year {
+            color: #d0d0d6;
+
+            font-size: 14px;
+
+            font-family: monospace;
+        }
+
+        .experience-location {
+            color: var(--purple-light);
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+        .experience-content {
+            max-width: 900px;
+        }
+
+        .experience-header {
+            display: flex;
+
+            align-items: baseline;
+
+            justify-content: space-between;
+
+            gap: 30px;
+
+            margin-bottom: 15px;
+        }
+
+        .experience-header h3 {
+            font-size: 26px;
+
+            font-weight: 700;
+        }
+
+        .experience-company {
+            color: var(--purple-light);
+
+            font-size: 15px;
+
+            font-family: monospace;
+
+            white-space: nowrap;
+        }
+
+        .experience-content p {
+            color: #85858e;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            max-width: 850px;
+        }
+
+        .experience-tags {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 22px;
+        }
+
+        .experience-tags span {
+            padding: 7px 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            color: #8d8d97;
+
+            font-size: 11px;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        /* =====================================================
+           PROJECTS
+        ===================================================== */
+
+        .projects {
+            background: #020204;
+        }
+
+        .project-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 22px;
+        }
+
+        .project-card {
+            position: relative;
+
+            min-height: 390px;
+
+            display: flex;
+
+            align-items: stretch;
+
+            overflow: hidden;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.035),
+                    rgba(255, 255, 255, 0.008)
+                );
+
+            transition:
+                transform 0.4s ease,
+                border-color 0.4s ease,
+                background 0.4s ease;
+        }
+
+        .project-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            right: -180px;
+            top: -250px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(108, 53, 255, 0.14),
+                    transparent 65%
+                );
+
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+
+            border-color:
+                rgba(108, 53, 255, 0.7);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(108, 53, 255, 0.07),
+                    rgba(255, 255, 255, 0.015)
+                );
+        }
+
+        .project-index {
+            width: 25%;
+
+            min-width: 200px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-right:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            color:
+                rgba(255, 255, 255, 0.06);
+
+            font-size:
+                clamp(100px, 12vw, 180px);
+
+            font-weight: 900;
+
+            line-height: 1;
+
+            letter-spacing: -10px;
+
+            transition: 0.4s ease;
+        }
+
+        .project-card:hover .project-index {
+            color:
+                rgba(108, 53, 255, 0.18);
+        }
+
+        .project-info {
+            position: relative;
+
+            z-index: 2;
+
+            flex: 1;
+
+            padding: 45px 50px;
+        }
+
+        .project-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+        }
+
+        .project-category {
+            color: var(--purple-light);
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-weight: 600;
+        }
+
+        .project-arrow {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 50%;
+
+            color: #aaaab3;
+
+            font-size: 18px;
+
+            transition: 0.3s ease;
+        }
+
+        .project-arrow:hover {
+            background: white;
+
+            border-color: white;
+
+            color: black;
+
+            transform: rotate(45deg);
+        }
+
+        .project-info h3 {
+            font-size:
+                clamp(27px, 3vw, 42px);
+
+            line-height: 1;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 20px;
+        }
+
+        .project-info p {
+            max-width: 700px;
+
+            color: #85858e;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 28px;
+        }
+
+        .project-tech {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+        }
+
+        .project-tech span {
+            padding: 7px 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 4px;
+
+            color: #aaaab3;
+
+            font-family: monospace;
+
+            font-size: 11px;
+        }
+
+        .project-view {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-top: 28px;
+
+            color: white;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .project-view span {
+            font-size: 18px;
+
+            transition: 0.3s ease;
+        }
+
+        .project-view:hover {
+            color: var(--purple-light);
+        }
+
+        .project-view:hover span {
+            transform: translateX(7px);
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+
+        .contact {
+            background: #020204;
+
+            min-height: auto;
+
+            padding-top: 130px;
+            padding-bottom: 150px;
+        }
+
+        .contact-heading {
+            margin-bottom: 70px;
+        }
+
+        .contact-title {
+            font-size:
+                clamp(55px, 8vw, 115px);
+
+            line-height: 0.9;
+
+            letter-spacing: -5px;
+
+            font-weight: 800;
+
+            margin-bottom: 30px;
+        }
+
+        .contact-title span {
+            color: var(--purple-light);
+        }
+
+        .contact-subtitle {
+            max-width: 520px;
+
+            color: #85858e;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+        .contact-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255, 255, 255, 0.015);
+        }
+
+        .contact-item {
+            position: relative;
+
+            min-height: 170px;
+
+            padding: 32px 28px;
+
+            border-right:
+                1px solid rgba(255, 255, 255, 0.1);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            transition: 0.35s ease;
+        }
+
+        .contact-item:last-child {
+            border-right: none;
+        }
+
+        .contact-item:hover {
+            background:
+                rgba(108, 53, 255, 0.07);
+        }
+
+        .contact-label {
+            color: #888892;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            font-family: monospace;
+        }
+
+        .contact-value {
+            color: white;
+
+            font-family: monospace;
+
+            font-size: 16px;
+
+            margin-top: 30px;
+
+            transition: 0.3s ease;
+        }
+
+        .contact-item:hover .contact-value {
+            color: var(--purple-light);
+        }
+
+        .contact-icon {
+            position: absolute;
+
+            right: 25px;
+            bottom: 25px;
+
+            width: 30px;
+            height: 30px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            border-radius: 50%;
+
+            color: #777780;
+
+            font-size: 14px;
+
+            transition: 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: white;
+
+            color: black;
+
+            border-color: white;
+
+            transform: rotate(45deg);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            border-top:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            padding: 30px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #55555e;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .hero-content {
+                width: 70%;
+            }
+
+            .hero-graphic {
+                opacity: 0.45;
+
+                right: -15%;
+            }
+
+            .skills-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+
+                gap: 50px;
+            }
+
+            .experience-item {
+                grid-template-columns: 150px 1fr;
+
+                gap: 40px;
+            }
+
+            .project-index {
+                width: 22%;
+
+                min-width: 160px;
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 30px 6%;
+            }
+
+
+            /* HERO */
+
+            .hero {
+                padding-top: 150px;
+
+                min-height: 100svh;
+            }
+
+            .hero-content {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size:
+                    clamp(58px, 18vw, 100px);
+
+                letter-spacing: -4px;
+            }
+
+            .hero h1 .outline {
+                -webkit-text-stroke: 1px white;
+            }
+
+            .hero-description {
+                margin-top: 35px;
+
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .hero-btn {
+                width: max-content;
+            }
+
+            .hero-graphic {
+                width: 100vw;
+
+                right: -35%;
+
+                top: 32%;
+
+                opacity: 0.2;
+            }
+
+
+            /* SECTIONS */
+
+            .section {
+                padding: 100px 6%;
+            }
+
+            .section-title {
+                font-size: 55px;
+            }
+
+
+            /* SKILLS */
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            /* EXPERIENCE */
+
+            .experience-item {
+                grid-template-columns: 1fr;
+
+                gap: 25px;
+
+                padding: 35px 0;
+            }
+
+            .experience-item:hover {
+                padding-left: 0;
+            }
+
+            .experience-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 7px;
+            }
+
+            .experience-header h3 {
+                font-size: 23px;
+            }
+
+            .experience-company {
+                white-space: normal;
+            }
+
+
+            /* PROJECTS */
+
+            .project-card {
+                flex-direction: column;
+
+                min-height: auto;
+            }
+
+            .project-index {
+                width: 100%;
+
+                min-width: 0;
+
+                height: 110px;
+
+                justify-content: flex-start;
+
+                padding-left: 30px;
+
+                border-right: none;
+
+                border-bottom:
+                    1px solid rgba(255,255,255,0.08);
+
+                font-size: 90px;
+
+                letter-spacing: -5px;
+            }
+
+            .project-info {
+                padding: 30px;
+            }
+
+            .project-info h3 {
+                font-size: 28px;
+            }
+
+
+            /* CONTACT */
+
+            .contact {
+                padding-top: 100px;
+
+                padding-bottom: 100px;
+            }
+
+            .contact-title {
+                font-size: 65px;
+
+                letter-spacing: -3px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                min-height: 135px;
+
+                border-right: none;
+
+                border-bottom:
+                    1px solid rgba(255,255,255,0.1);
+            }
+
+            .contact-item:last-child {
+                border-bottom: none;
+            }
+
+
+            /* FOOTER */
+
+            footer {
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="binary-background">
+
+        <div class="binary"></div>
+
+        <div class="background-overlay"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header>
+
+        <nav>
+
+            <a href="#home" class="logo">
+                YASHI GILL
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open navigation menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         FULLSCREEN MENU
+    ====================================================== -->
+
+    <div class="menu" id="menu">
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#skills">Skills</a>
+            </li>
+
+            <li>
+                <a href="#experience">Experience</a>
+            </li>
+
+            <li>
+                <a href="#projects">Projects</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <main>
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="small-label">
+                    DATA • AI • ANALYTICS
+                </div>
+
+                <h1>
+
+                    <span>DATA</span>
+
+                    <span class="outline">
+                        ANALYST.
+                    </span>
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Hi, I'm <strong>Yashi Gill</strong> — a Computer
+                    Science graduate passionate about transforming
+                    raw data into meaningful insights using
+                    <strong>Python, SQL, Excel, Power BI,
+                    Machine Learning and AI.</strong>
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="resume.pdf"
+                        class="hero-btn primary"
+                        download>
+
+                        DOWNLOAD RESUME
+
+                    </a>
+
+
+                    <a
+                        href="https://github.com/YashiGill"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hero-btn secondary">
+
+                        VIEW GITHUB →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYTICS GRAPHIC -->
+
+            <div class="hero-graphic">
+
+                <div class="magnifier"></div>
+
+
+                <svg
+                    class="graph-line"
+                    viewBox="0 0 600 400"
+                    preserveAspectRatio="none">
+
+                    <polyline
+                        class="secondary"
+                        points="
+                        0,270
+                        120,130
+                        220,240
+                        350,110
+                        470,230
+                        600,50
+                        " />
+
+                    <polyline
+                        points="
+                        0,300
+                        110,180
+                        210,270
+                        330,140
+                        450,240
+                        600,70
+                        " />
+
+                </svg>
+
+            </div>
+
+
+            <div class="scroll">
+
+                <span class="scroll-line"></span>
+
+                SCROLL TO EXPLORE
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ABOUT
+        ====================================================== -->
+
+        <section
+            class="section about"
+            id="about">
+
+            <div class="section-label">
+                01 — About
+            </div>
+
+            <h2 class="section-title">
+
+                Turning data into
+                <span>decisions.</span>
+
+            </h2>
+
+
+            <div class="about-grid">
+
+
+                <div class="about-text">
+
+                    <p>
+                        I am a Computer Science graduate with a strong
+                        interest in
+                        <strong>Data Analytics, Artificial Intelligence
+                        and Business Intelligence.</strong>
+                    </p>
+
+                    <br>
+
+                    <p>
+                        My focus is on understanding data, identifying
+                        patterns and communicating insights that can
+                        support better business decisions.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        I enjoy working across the analytics lifecycle —
+                        from cleaning and transforming data to querying
+                        databases, building dashboards, developing
+                        predictive models and exploring AI-powered
+                        solutions.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h3>
+                        My approach
+                    </h3>
+
+                    <p>
+                        Understand the problem → Explore the data →
+                        Clean and transform → Analyze → Model →
+                        Visualize → Communicate the insight.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SKILLS
+        ====================================================== -->
+
+        <section
+            class="section skills"
+            id="skills">
+
+            <div class="section-label">
+                02 — Toolkit
+            </div>
+
+            <h2 class="section-title">
+
+                Tools I
+                <span>work with.</span>
+
+            </h2>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill">
+                    <span class="skill-number">01</span>
+                    <h3>Python</h3>
+                    <p>Pandas • NumPy • Matplotlib • Seaborn</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">02</span>
+                    <h3>SQL</h3>
+                    <p>MySQL • PostgreSQL • Data Querying</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">03</span>
+                    <h3>Power BI</h3>
+                    <p>Dashboards • DAX • Data Visualization</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">04</span>
+                    <h3>Excel</h3>
+                    <p>Pivot Tables • Analysis • Reporting</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">05</span>
+                    <h3>Machine Learning</h3>
+                    <p>Regression • Classification • Forecasting</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">06</span>
+                    <h3>Artificial Intelligence</h3>
+                    <p>AI Concepts • Predictive Analytics • Automation</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">07</span>
+                    <h3>Generative AI</h3>
+                    <p>LLMs • Prompt Engineering • AI Applications</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">08</span>
+                    <h3>AWS</h3>
+                    <p>Cloud • Data Services • AWS Fundamentals</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">09</span>
+                    <h3>Azure</h3>
+                    <p>Cloud Data Ecosystem</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">10</span>
+                    <h3>Databricks</h3>
+                    <p>Data Processing • Analytics</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">11</span>
+                    <h3>PostgreSQL</h3>
+                    <p>Database Design • Queries • Data Management</p>
+                </div>
+
+
+                <div class="skill">
+                    <span class="skill-number">12</span>
+                    <h3>Git & GitHub</h3>
+                    <p>Version Control • Collaboration • Portfolio</p>
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EXPERIENCE
+        ====================================================== -->
+
+        <section
+            class="section experience"
+            id="experience">
+
+            <div class="section-label">
+                03 — Experience
+            </div>
+
+            <h2 class="section-title">
+
+                Where I've
+                <span>worked.</span>
+
+            </h2>
+
+
+            <div class="experience-list">
+
+
+                <!-- EXPERIENCE 01 -->
+
+                <article class="experience-item">
+
+                    <div class="experience-meta">
+
+                        <span class="experience-year">
+                            2024
+                        </span>
+
+                        <span class="experience-location">
+                            Remote
+                        </span>
+
+                    </div>
+
+
+                    <div class="experience-content">
+
+                        <div class="experience-header">
+
+                            <h3>
+                                Data Analyst Intern
+                            </h3>
+
+                            <span class="experience-company">
+                                Trek20
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Worked with Python and Pandas for data
+                            analysis, performed data cleaning and
+                            transformation, and wrote SQL queries
+                            to support reporting and data-driven
+                            insights.
+                        </p>
+
+                        <div class="experience-tags">
+
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>SQL</span>
+                            <span>Data Analysis</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EXPERIENCE 02 -->
+
+                <article class="experience-item">
+
+                    <div class="experience-meta">
+
+                        <span class="experience-year">
+                            June – July 2025
+                        </span>
+
+                        <span class="experience-location">
+                            Rudrapur
+                        </span>
+
+                    </div>
+
+
+                    <div class="experience-content">
+
+                        <div class="experience-header">
+
+                            <h3>
+                                Summer Intern
+                            </h3>
+
+                            <span class="experience-company">
+                                BHEL
+                            </span>
+
+                        </div>
+
+                        <p>
+                            Completed a summer internship at Bharat
+                            Heavy Electricals Limited (BHEL), Rudrapur,
+                            gaining practical exposure to a professional
+                            engineering environment and organizational
+                            processes.
+                        </p>
+
+                        <div class="experience-tags">
+
+                            <span>BHEL</span>
+                            <span>Industrial Exposure</span>
+                            <span>Engineering</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PROJECTS
+        ====================================================== -->
+
+        <section
+            class="section projects"
+            id="projects">
+
+            <div class="section-label">
+                04 — Selected Work
+            </div>
+
+            <h2 class="section-title">
+
+                Things I've
+                <span>built.</span>
+
+            </h2>
+
+
+            <div class="project-list">
+
+
+                <!-- PROJECT 01 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        01
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                DATA ANALYTICS
+                            </span>
+
+                            <a
+                                href="https://github.com/YashiGill/funnel-dropoff-analysis"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Funnel Drop-Off Analysis
+                        </h3>
+
+                        <p>
+                            An e-commerce funnel analysis project focused
+                            on identifying where users drop off throughout
+                            the customer journey and uncovering opportunities
+                            to improve conversion and revenue.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Matplotlib</span>
+                            <span>Seaborn</span>
+                            <span>SciPy</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/YashiGill/funnel-dropoff-analysis"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 02 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        02
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                MACHINE LEARNING
+                            </span>
+
+                            <a
+                                href="https://github.com/YashiGill/walmart-sales-forecasting"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Walmart Sales Forecasting
+                        </h3>
+
+                        <p>
+                            An end-to-end sales forecasting project
+                            using historical Walmart sales data to
+                            understand patterns, model future demand
+                            and support data-driven business planning.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Prophet</span>
+                            <span>PostgreSQL</span>
+                            <span>Power BI</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/YashiGill/walmart-sales-forecasting"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 03 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        03
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                B.TECH MAJOR PROJECT
+                            </span>
+
+                            <a
+                                href="https://github.com/anjali-r06/Post-op-Pal"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Post-op-Pal
+                        </h3>
+
+                        <p>
+                            A major B.Tech group project designed to
+                            support post-operative patient workflows
+                            through a structured backend system,
+                            database and personalized recovery management.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>FastAPI</span>
+                            <span>PostgreSQL</span>
+                            <span>REST API</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/anjali-r06/Post-op-Pal"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 04 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        04
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                PYTHON • AI
+                            </span>
+
+                            <a
+                                href="https://github.com/YashiGill"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Smart Resume Analyzer
+                        </h3>
+
+                        <p>
+                            A resume analysis application that processes
+                            resume data and provides career-oriented
+                            recommendations through an interactive interface
+                            and analytics dashboard.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Streamlit</span>
+                            <span>MySQL</span>
+                            <span>Plotly</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/YashiGill"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 05 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        05
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                BUSINESS INTELLIGENCE
+                            </span>
+
+                            <a
+                                href="https://github.com/YashiGill"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Sales Insights Dashboard
+                        </h3>
+
+                        <p>
+                            An interactive Power BI dashboard analyzing
+                            sales performance across products, regions
+                            and key business metrics to support
+                            data-driven decisions.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>SQL</span>
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Data Visualization</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/YashiGill"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 06 -->
+
+                <article class="project-card">
+
+                    <div class="project-index">
+                        06
+                    </div>
+
+                    <div class="project-info">
+
+                        <div class="project-top">
+
+                            <span class="project-category">
+                                EXPLORATORY DATA ANALYSIS
+                            </span>
+
+                            <a
+                                href="https://github.com/YashiGill"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-arrow">
+
+                                ↗
+
+                            </a>
+
+                        </div>
+
+                        <h3>
+                            Diwali Sales Analysis
+                        </h3>
+
+                        <p>
+                            Exploratory data analysis project focused
+                            on identifying customer purchasing patterns,
+                            high-performing segments and sales trends.
+                        </p>
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Seaborn</span>
+                            <span>EDA</span>
+
+                        </div>
+
+                        <a
+                            href="https://github.com/YashiGill"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-view">
+
+                            VIEW PROJECT
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTACT
+        ====================================================== -->
+
+        <section
+            class="section contact"
+            id="contact">
+
+            <div class="contact-heading">
+
+                <div class="section-label">
+                    05 — Contact
+                </div>
+
+                <h2 class="contact-title">
+
+                    Let's
+                    <span>connect.</span>
+
+                </h2>
+
+                <p class="contact-subtitle">
+
+                    Have a project, opportunity or just want to talk
+                    about data? I'd love to hear from you.
+
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+
+                <!-- EMAIL -->
+
+                <a
+                    href="mailto:yashigill20@gmail.com"
+                    class="contact-item">
+
+                    <div class="contact-label">
+                        EMAIL
+                    </div>
+
+                    <div class="contact-value">
+                        yashigill20@gmail.com
+                    </div>
+
+                    <span class="contact-icon">
+                        ↗
+                    </span>
+
+                </a>
+
+
+                <!-- LINKEDIN -->
+
+                <a
+                    href="https://www.linkedin.com/in/yashi-gill-95b41927/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
+
+                    <div class="contact-label">
+                        LINKEDIN
+                    </div>
+
+                    <div class="contact-value">
+                        /in/yashi-gill
+                    </div>
+
+                    <span class="contact-icon">
+                        ↗
+                    </span>
+
+                </a>
+
+
+                <!-- GITHUB -->
+
+                <a
+                    href="https://github.com/YashiGill"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-item">
+
+                    <div class="contact-label">
+                        GITHUB
+                    </div>
+
+                    <div class="contact-value">
+                        /YashiGill
+                    </div>
+
+                    <span class="contact-icon">
+                        ↗
+                    </span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <span>
+            © 2026 Yashi Gill
+        </span>
+
+        <span>
+            DATA • AI • ANALYTICS
+        </span>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* =====================================================
+           MOBILE MENU
+        ===================================================== */
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const menu =
+            document.getElementById("menu");
+
+        const menuLinks =
+            document.querySelectorAll(".menu a");
+
+
+        menuButton.addEventListener("click", () => {
+
+            menu.classList.toggle("active");
+
+        });
+
+
+        menuLinks.forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                menu.classList.remove("active");
+
+            });
+
+        });
+
+
+        /* =====================================================
+           HERO GRAPHIC MOUSE EFFECT
+        ===================================================== */
+
+        const graphic =
+            document.querySelector(".hero-graphic");
+
+
+        document.addEventListener("mousemove", (e) => {
+
+            if (window.innerWidth < 700) {
+                return;
+            }
+
+            const x =
+                (window.innerWidth / 2 - e.clientX) / 100;
+
+            const y =
+                (window.innerHeight / 2 - e.clientY) / 100;
+
+
+            graphic.style.transform =
+                `translate(${x}px, ${y}px)`;
+
+        });
+
+
+        /* =====================================================
+           SECTION REVEAL
+        ===================================================== */
+
+        const sections =
+            document.querySelectorAll(".section");
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.08
+                }
+            );
+
+
+        sections.forEach(section => {
+
+            section.style.opacity = "0";
+
+            section.style.transform =
+                "translateY(30px)";
+
+            section.style.transition =
+                "opacity 0.8s ease, transform 0.8s ease";
+
+            observer.observe(section);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
